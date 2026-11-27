@@ -1,114 +1,78 @@
-﻿# 🌐 Human Platform — AI-Driven Professional Collaboration Ecosystem
+# Human Platform
 
-[![Turborepo](https://img.shields.io/badge/Monorepo-Turborepo-EF4444?style=for-the-badge&logo=turborepo&logoColor=white)](https://turbo.build)
-[![React Native](https://img.shields.io/badge/Mobile-React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev)
-[![NestJS](https://img.shields.io/badge/Backend-NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)](https://nestjs.com)
-[![TypeScript](https://img.shields.io/badge/Language-TypeScript_Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Prisma](https://img.shields.io/badge/ORM-Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io)
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org)
-[![Docker](https://img.shields.io/badge/Container-Docker_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com)
+An AI-driven professional collaboration ecosystem built as a TypeScript monorepo.
 
-> **Human Platform** is an enterprise-scale, AI-driven professional collaboration monorepo engineered with **Turborepo** and **pnpm**. It seamlessly coordinates cross-platform mobile apps (**React Native** for Android & iOS), modular web portals, and microservice backends (**NestJS + Prisma**).
+[![Turborepo](https://img.shields.io/badge/Turborepo-2-EF4444?logo=turborepo)](https://turbo.build/) [![React Native](https://img.shields.io/badge/React%20Native-Mobile-20232a?logo=react)](https://reactnative.dev/) [![NestJS](https://img.shields.io/badge/NestJS-Backend-e0234e?logo=nestjs)](https://nestjs.com/) [![Prisma](https://img.shields.io/badge/Prisma-ORM-2d3748?logo=prisma)](https://www.prisma.io/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169e1?logo=postgresql)](https://www.postgresql.org/)
 
----
+## Overview
 
-## 🏗️ Monorepo Architecture
+Human Platform brings together mobile experiences, web portals, backend services, shared packages, and database tooling in one scalable workspace. The architecture is designed for professional collaboration between people, experts, organizations, and platform administrators.
 
-```
-human-platform/
-├── apps/                         # Client Applications
-│   ├── mobile/                   # React Native App (iOS & Android)
-│   ├── website/                  # Marketing & Landing Platform
-│   ├── admin/                    # Internal Admin Console
-│   ├── expert-portal/            # Expert Workspace
-│   ├── organization-portal/      # Corporate Management Console
-│   └── docs-site/                # Developer Documentation
-│
-├── services/                     # Backend Microservices
-│   ├── api/                      # Main NestJS Core API
-│   ├── ai/                       # Autonomous AI Agents & Pipelines
-│   ├── notification/             # Transactional Push / SMS / Email
-│   ├── scheduler/                # Distributed Cron Orchestration
-│   ├── worker/                   # Asynchronous Job & Queue Workers
-│   ├── search/                   # Full-Text Search & Indexing Engine
-│   └── realtime/                 # WebSocket Real-Time Gateway
-│
-├── packages/                     # Shared Monorepo Packages
-│   ├── ui/                       # Design System & Component Library
-│   ├── types/                    # Shared Domain TypeScript Contracts
-│   ├── api-client/               # Type-Safe HTTP SDK (Axios)
-│   ├── validation/               # Zod Schema Enforcers
-│   ├── constants/                # Global Application Constants
-│   ├── config/                   # Shared tsconfig & ESLint bases
-│   ├── utils/                    # Shared Helper Functions
-│   ├── hooks/                    # Reusable React & React Native Hooks
-│   └── theme/                    # Design Tokens & Styling Primitives
-│
-├── database/                     # Data Persistence & ORM
-│   ├── prisma/                   # Schema, Migrations & Seeds
-│   ├── erd/                      # Entity Relationship Diagrams
-│   └── sql/                      # Custom SQL Functions
-│
-├── infrastructure/               # Docker, Compose & Deployment Configs
-├── docs/                         # Architecture RFCs & Standards
-└── .github/                      # CI/CD Workflows & Issue Templates
+The repository demonstrates how to organize a multi-application product with shared types, reusable UI, authentication, API services, data access, and operational tooling.
+
+## Architecture
+
+```text
+apps/          Client applications and portals
+services/      Backend APIs and asynchronous services
+packages/      Shared UI, types, validation, config, and utilities
+database/      Prisma schema, migrations, and seed data
+infrastructure Docker and local development configuration
+docs/          Architecture notes and engineering standards
 ```
 
----
+## Highlights
 
-## 📱 Mobile Architecture (`apps/mobile`)
+- Type-safe monorepo architecture with Turborepo
+- React Native mobile foundation for iOS and Android
+- NestJS service layer with Prisma data access
+- Shared TypeScript contracts and validation packages
+- PostgreSQL persistence and migration workflow
+- Docker-oriented local development
+- Separate application, service, and platform concerns
 
-The mobile client is built on **React Native** supporting both **iOS and Android**:
-- **Navigation:** `@react-navigation/native-stack` & `@react-navigation/bottom-tabs`
-- **Animations:** Hardware-accelerated 60fps micro-interactions with `react-native-reanimated` (v3) & `react-native-gesture-handler`
-- **State Management:** Reactive global state with `zustand` (v5)
-- **Validation:** Type-safe runtime schemas with `zod`
-- **Authentication:** Native Google Sign-In (`@react-native-google-signin/google-signin`)
+## Tech stack
 
----
+- TypeScript, React, and React Native
+- NestJS and Prisma
+- PostgreSQL
+- Turborepo and pnpm
+- Docker Compose
+- Zod and shared package conventions
 
-## 🚀 Quick Start
+## Getting started
 
-### 1. Install Dependencies
+Prerequisites: Node.js, pnpm, and Docker.
+
 ```bash
 pnpm install
-```
-
-### 2. Environment Configuration
-```bash
 cp .env.example .env
+pnpm prisma:generate
+pnpm dev
 ```
 
-### 3. Start Database (Docker)
+Review the environment examples in the repository and add only local development values. Never commit credentials or production secrets.
+
+## Available scripts
+
 ```bash
-docker compose up -d postgres
+pnpm dev                 # Run development tasks across the workspace
+pnpm build               # Build applications and services
+pnpm test                # Run tests
+pnpm lint                # Run lint checks
+pnpm prisma:generate     # Generate the Prisma client
+pnpm prisma:migrate:dev  # Apply local database migrations
+pnpm db:seed             # Seed development data
 ```
 
-### 4. Run Prisma Migrations
-```bash
-pnpm run prisma:generate
-pnpm run prisma:migrate:dev
-```
+## Why this project matters
 
-### 5. Launch Development Workspaces
-```bash
-pnpm run dev
-```
+Human Platform showcases system design, monorepo organization, backend architecture, cross-platform product development, and the discipline required to keep shared code consistent across multiple clients.
 
----
+## Status
 
-## 📜 Monorepo Scripts
+Active architecture and product-development project.
 
-| Command | Description |
-|---|---|
-| `pnpm run dev` | Start all apps & microservices in parallel via Turborepo |
-| `pnpm run build` | Compile all workspaces with incremental caching |
-| `pnpm run lint` | Lint all workspaces |
-| `pnpm run test` | Execute unit and integration tests |
-| `pnpm run prisma:generate` | Generate Prisma client bindings |
-| `pnpm run prisma:migrate:dev` | Apply database migrations locally |
+## License
 
----
-
-## 🛡️ License
-Copyright © 2026 Sangamesh K. All rights reserved.
+See the repository for licensing details.
